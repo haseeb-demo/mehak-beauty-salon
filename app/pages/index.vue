@@ -1,278 +1,338 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 
-/**
- * Business Data Source
- */
 const business = {
-  title: "MEHAK BEAUTY SALON",
-  category: "Beauty salon",
-  categories: ["Beauty salon"],
-  address: "Hostel city, Lane 10 Street 3, Meherban Colony Chatta Bakhtawar, Islamabad, 44000, Pakistan",
-  phone: "+92 318 5199560",
-  review_rating: 4.8,
-  review_count: 112,
-  thumbnail: "https://lh3.googleusercontent.com/grass-cs/AABkmLe2rcPPqgyA1O8f0ueHJCGtLLULW2fpbjsiHY4qV_dGiKXeI-SBtjO0deEMQP9tHOBIFKzUbL4-lbms7X7v7bgr7KraTvrlUqSfpugEotO37rxrgcT-RHyt8ciz2eHE13xpEc6e8yThjCh6=w408-h352-k-no",
+  title: 'MEHAK BEAUTY SALON',
+  category: 'Beauty salon',
+  rating: 4.8,
+  reviewCount: 112,
+  address: 'Hostel city, Lane 10 Street 3, Meherban Colony Chatta Bakhtawar, Islamabad, 44000, Pakistan',
+  phone: '+92 318 5199560',
+  phoneRaw: '+923185199560',
+  mapLink: 'https://www.google.com/maps/place/MEHAK+BEAUTY+SALON/data=!4m7!3m6!1s0x38dfeb8dfadec7dd:0x31804a60c516f560!8m2!3d33.6575118!4d73.1566957!16s%2Fg%2F11yq6n79x7!19sChIJ3cfe-o3r3zgRYPUWxWBKgDE?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMS4wIJJjKgBIAVAD&rclk=1',
   latitude: 33.6575118,
   longitude: 73.1566957,
-  open_hours: {
-    "Monday": ["Open 24 hours"],
-    "Tuesday": ["Open 24 hours"],
-    "Wednesday": ["Open 24 hours"],
-    "Thursday": ["Open 24 hours"],
-    "Friday": ["Open 24 hours"],
-    "Saturday": ["Open 24 hours"],
-    "Sunday": ["Open 24 hours"]
+  thumbnail: 'https://lh3.googleusercontent.com/grass-cs/AABkmLe2rcPPqgyA1O8f0ueHJCGtLLULW2fpbjsiHY4qV_dGiKXeI-SBtjO0deEMQP9tHOBIFKzUbL4-lbms7X7v7bgr7KraTvrlUqSfpugEotO37rxrgcT-RHyt8ciz2eHE13xpEc6e8yThjCh6=w408-h352-k-no',
+  openHours: {
+    'Monday': ['Open 24 hours'],
+    'Tuesday': ['Open 24 hours'],
+    'Wednesday': ['Open 24 hours'],
+    'Thursday': ['Open 24 hours'],
+    'Friday': ['Open 24 hours'],
+    'Saturday': ['Open 24 hours'],
+    'Sunday': ['Open 24 hours'],
   },
-  user_reviews: [
+  ratingDistribution: {
+    5: 104,
+    4: 5,
+    3: 0,
+    2: 0,
+    1: 3,
+  },
+  reviews: [
     {
-      Name: "Alishba Rafique",
-      Rating: 5,
-      Description: "I had a wonderful experience with the whitening facial! My skin feels so fresh, smooth, and glowing. The treatment was very relaxing, and I absolutely loved the results.",
-      When: "2 weeks ago"
+      name: 'Alishba Rafique',
+      rating: 5,
+      date: '2 weeks ago',
+      text: 'I had a wonderful experience with the whitening facial! My skin feels so fresh, smooth, and glowing. The treatment was very relaxing, and I absolutely loved the results. Highly satisfied with the service and would definitely recommend it to everyone ❤️✨',
+      reply: 'Thank u',
+      avatar: 'https://lh3.googleusercontent.com/a-/ALV-UjXsJvuicZupOilaoYCE2Wst9LU37yTZR44r6Z1A9skLRDZBNU3NqA=s120-c-rp-mo-br100',
     },
     {
-      Name: "Pure soul 5670",
-      Rating: 4,
-      Description: "Amazing experience specially the efforts made by super talented and all rounder staff....satisfied with the services specially the way you ve guided and provided me options for hair color.",
-      When: "a month ago"
+      name: 'Pure soul 5670',
+      rating: 4,
+      date: 'a month ago',
+      text: 'Amazing experience specially the efforts made by super talented and all rounder staff....satisfied with the services specially the way you ve guided and provided me options for hair color Mx plus the way you n your staff treat customers is truely amazing.....very good experience',
+      reply: 'Thank u ☺️',
+      avatar: 'https://lh3.googleusercontent.com/a-/ALV-UjW79EPEy5AkdYtw5KK08pTf1lYNBiUWOjgtpa8aHkAYbaieEho=s120-c-rp-mo-br100',
     },
     {
-      Name: "Faryal Masood",
-      Rating: 5,
-      Description: "The staff was very friendly and expert. The final look was just perfect and the environment was very clean and comfortable. Best thing is their prices are very reasonable.",
-      When: "a month ago"
+      name: 'Faryal Masood',
+      rating: 5,
+      date: 'a month ago',
+      text: 'The staff was very friendly and expert. The final look was just perfect and the environment was very clean and comfortable. Best thing is their prices are very reasonable even for students. Highly Recommended! 5/5',
+      reply: 'Thank u Faryal',
+      avatar: 'https://lh3.googleusercontent.com/a/ACg8ocIXcOFAn26KCvlLQWKYtUf2fTd0v1eDQjRLjVlRjNrxDx0ZfA=s120-c-rp-mo-br100',
     },
     {
-      Name: "Wasna Masood",
-      Rating: 5,
-      Description: "Amazing service at very reasonable prices! The work is excellent and the owner is such a sweet and cooperative person. Highly recommended.",
-      When: "a month ago"
-    }
+      name: 'Wasna Masood',
+      rating: 5,
+      date: 'a month ago',
+      text: 'Amazing service at very reasonable prices! The work is excellent and the owner is such a sweet and cooperative person. Loved it\nHighly recommended',
+      reply: 'Thank u',
+      avatar: 'https://lh3.googleusercontent.com/a/ACg8ocIe2mYf9s9z-mbKMV9B7Qg2zsKxjHRCe-x11FVtZkxd0Kl7Xg=s120-c-rp-mo-br100',
+    },
+    {
+      name: 'Saiqa Abbasi',
+      rating: 5,
+      date: '2 months ago',
+      text: 'Amazing service quality. The best thing about them is the personalized touch they give to every customer and guide you so well. Mehak beauty salon always feels like home where i can go and get all the pampering done.\nRawalpindi',
+      reply: 'Thank u',
+      avatar: 'https://lh3.googleusercontent.com/a/ACg8ocJFJLou1BnK-LPJ8XN4Qcsj1rpTmhr27iJTbmsjWS3Vk4xVYg=s120-c-rp-mo-br100',
+    },
   ],
-  maps_link: "https://www.google.com/maps/place/MEHAK+BEAUTY+SALON/data=!4m7!3m6!1s0x38dfeb8dfadec7dd:0x31804a60c516f560!8m2!3d33.6575118!4d73.1566957!16s%2Fg%2F11yq6n79x7!19sChIJ3cfe-o3r3zgRYPUWxWBKgDE?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMS4wIJJjKgBIAVAD&rclk=1"
 }
 
-/**
- * Derived Services (based on customer feedback/reviews)
- */
+useSeoMeta({
+  title: `${business.title} | Premier Beauty Salon in Islamabad`,
+  description: `Experience top-rated skincare, whitening facials, hair coloring, and styling at ${business.title} in Islamabad. Student-friendly rates, expert care, open 24/7.`,
+  ogTitle: `${business.title} - Beauty & Skincare Salon Islamabad`,
+  ogDescription: `Rated ${business.rating}/5 from ${business.reviewCount} Google reviews. Professional whitening facials, hair coloring & personalized beauty pampering.`,
+})
+
+defineOgImage(
+  'BusinessInfo.takumi',
+  {},
+  {
+    key: 'og',
+    width: 1200,
+    height: 630,
+  }
+)
+
+defineOgImage(
+  'BusinessInfoSquare.takumi',
+  {},
+  {
+    key: 'whatsapp',
+    width: 800,
+    height: 800,
+  }
+)
+
+const isMobileMenuOpen = ref(false)
+
 const services = [
   {
-    title: 'Whitening Facials',
-    description: 'Expert facial treatments for glowing, smooth, and fresh skin.',
-    icon: 'i-lucide-sparkles'
+    id: 'facials',
+    title: 'Whitening & Glowing Facials',
+    description: 'Deep cleansing and relaxing facial treatments designed to leave your skin feeling fresh, remarkably smooth, and glowing with natural beauty.',
+    badge: 'Most Popular',
   },
   {
-    title: 'Professional Hair Color',
-    description: 'A wide range of color options guided by our talented styling staff.',
-    icon: 'i-lucide-palette'
+    id: 'hair-color',
+    title: 'Hair Color & Custom Mixing',
+    description: 'Expert guidance on shade selection, hair color mixing, and post-color care treatments tailored specifically to your preferences.',
+    badge: 'Specialist',
   },
   {
-    title: 'Bridal & Party Makeup',
-    description: 'Perfect final looks for your special occasions and events.',
-    icon: 'i-lucide-heart'
+    id: 'hair-styling',
+    title: 'Hair Styling & Cutting',
+    description: 'Precision haircuts and finishing styles for everyday elegance, party glam, or modern everyday hair maintainance.',
   },
   {
-    title: 'Student-Friendly Styling',
-    description: 'Expert beauty services at reasonable prices designed for everyone.',
-    icon: 'i-lucide-graduation-cap'
-  }
+    id: 'pampering',
+    title: 'Personalized Pampering',
+    description: 'A cozy, home-like salon environment offering individualized attention so every client feels pampered and valued.',
+  },
 ]
 
-/**
- * SEO & Metadata
- */
-useSeoMeta({
-  title: `${business.title} | Premium ${business.category} in Islamabad`,
-  description: `Experience the best ${business.category.toLowerCase()} services in Islamabad. MEHAK BEAUTY SALON offers professional facials, hair coloring, and makeup at student-friendly prices. Open 24/7.`,
-  ogTitle: business.title,
-  ogDescription: `Professional beauty services in Islamabad. 4.8 star rated salon open 24/7.`,
-  ogImage: business.thumbnail,
-  twitterCard: 'summary_large_image',
-})
-
-useHead({
-  htmlAttrs: {
-    lang: 'en'
+const features = [
+  {
+    title: 'Student-Friendly Pricing',
+    description: 'Affordable, highly reasonable service packages tailored to students and budget-conscious beauty enthusiasts.',
   },
-  link: [
-    { rel: 'canonical', href: business.maps_link }
-  ]
-})
-
-// MANDATORY: Never remove or modify this call.
-defineOgImage('BusinessInfo.takumi', {}, {
-  key: 'og',
-  width: 1200,
-  height: 630,
-})
-
-defineOgImage('BusinessInfoSquare.takumi', {}, {
-  key: 'whatsapp',
-  width: 800,
-  height: 800,
-})
-
-/**
- * Navigation State
- */
-const isMobileMenuOpen = ref(false)
-const navLinks = [
-  { name: 'Home', href: '#' },
-  { name: 'About', href: '#about' },
-  { name: 'Services', href: '#services' },
-  { name: 'Reviews', href: '#reviews' },
-  { name: 'Location', href: '#location' },
+  {
+    title: 'Open 24/7 Access',
+    description: 'Flexibility to schedule your pampering sessions whenever it suits your personal routine or busy work day.',
+  },
+  {
+    title: 'Expert & Caring Staff',
+    description: 'A welcoming, cooperative team dedicated to gentle consultations, clean environments, and stellar results.',
+  },
+  {
+    title: 'Personalized Touch',
+    description: 'Detailed client guidance ensuring every facial, color selection, and haircut matches your unique personality.',
+  },
 ]
 
-/**
- * Formatting Utilities
- */
-const formatRating = (val: number) => val.toFixed(1)
-
-const scrollTo = (id: string) => {
-  isMobileMenuOpen.value = false
-  const el = document.querySelector(id)
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth' })
-  }
-}
+const currentDayName = computed(() => {
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  return days[new Date().getDay()]
+})
 </script>
 
 <template>
-  <div class="min-h-screen bg-white text-gray-900 font-sans selection:bg-rose-100 selection:text-rose-900">
-    <!-- Navigation -->
-    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100">
-      <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-10 h-10 bg-rose-600 rounded-full flex items-center justify-center text-white font-serif text-xl">M</div>
-          <span class="text-xl font-bold tracking-tight text-gray-900">{{ business.title }}</span>
-        </div>
+  <div class="min-h-screen bg-white text-gray-900 font-sans antialiased selection:bg-rose-100 selection:text-rose-900">
+    <!-- Top Announcement Bar -->
+    <div class="bg-rose-900 text-rose-100 px-4 py-2 text-xs sm:text-sm font-medium text-center flex items-center justify-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span>Open 24/7 for appointments & walk-ins in Islamabad | Student-friendly rates available</span>
+    </div>
 
-        <!-- Desktop Nav -->
-        <div class="hidden md:flex items-center gap-8">
-          <a v-for="link in navLinks" :key="link.name" :href="link.href" @click.prevent="scrollTo(link.href)" class="text-sm font-medium text-gray-600 hover:text-rose-600 transition-colors">
-            {{ link.name }}
-          </a>
-          <UButton
-            icon="i-lucide-phone"
-            size="lg"
-            color="rose"
-            class="rounded-full px-6"
-            :to="`tel:${business.phone}`"
-          >
-            Call Now
-          </UButton>
-        </div>
-
-        <!-- Mobile Menu Toggle -->
-        <div class="md:hidden">
-          <UButton
-            variant="ghost"
-            color="gray"
-            :icon="isMobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'"
-            @click="isMobileMenuOpen = !isMobileMenuOpen"
-          />
-        </div>
-      </nav>
-
-      <!-- Mobile Nav -->
-      <Transition
-        enter-active-class="transition duration-200 ease-out"
-        enter-from-class="opacity-0 -translate-y-4"
-        enter-to-class="opacity-100 translate-y-0"
-        leave-active-class="transition duration-150 ease-in"
-        leave-from-class="opacity-100 translate-y-0"
-        leave-to-class="opacity-0 -translate-y-4"
-      >
-        <div v-if="isMobileMenuOpen" class="md:hidden bg-white border-b border-gray-100 absolute w-full left-0 px-4 py-6 shadow-xl">
-          <div class="flex flex-col gap-4">
-            <a v-for="link in navLinks" :key="link.name" :href="link.href" @click.prevent="scrollTo(link.href)" class="text-lg font-medium text-gray-700 py-2 border-b border-gray-50">
-              {{ link.name }}
-            </a>
-            <UButton
-              block
-              size="xl"
-              color="rose"
-              class="mt-2"
-              :to="`tel:${business.phone}`"
-            >
-              Call Now
-            </UButton>
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-rose-100 transition-all duration-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <!-- Logo / Brand -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-serif font-bold text-xl border border-rose-200 group-hover:scale-105 transition-transform">
+            M
           </div>
+          <div>
+            <span class="font-serif font-bold text-lg sm:text-xl tracking-tight text-gray-900 block leading-none group-hover:text-rose-700 transition-colors">
+              MEHAK
+            </span>
+            <span class="text-[10px] tracking-widest uppercase font-semibold text-rose-600">Beauty Salon</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+          <a href="#about" class="hover:text-rose-700 transition-colors">About Us</a>
+          <a href="#services" class="hover:text-rose-700 transition-colors">Services</a>
+          <a href="#why-us" class="hover:text-rose-700 transition-colors">Why Choose Us</a>
+          <a href="#reviews" class="hover:text-rose-700 transition-colors">Reviews</a>
+          <a href="#hours" class="hover:text-rose-700 transition-colors">Hours</a>
+          <a href="#contact" class="hover:text-rose-700 transition-colors">Location</a>
+        </nav>
+
+        <!-- CTA Action Desktop -->
+        <div class="hidden sm:flex items-center gap-4">
+          <a
+            :href="`tel:${business.phoneRaw}`"
+            class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-medium text-white bg-rose-700 hover:bg-rose-800 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 transition-all shadow-sm hover:shadow"
+          >
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            Call Salon
+          </a>
         </div>
-      </Transition>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          class="md:hidden p-2 text-gray-600 hover:text-gray-900 focus:outline-none"
+          @click="isMobileMenuOpen = !isMobileMenuOpen"
+          :aria-expanded="isMobileMenuOpen"
+          aria-label="Toggle navigation menu"
+        >
+          <svg v-if="!isMobileMenuOpen" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div v-if="isMobileMenuOpen" class="md:hidden border-b border-rose-100 bg-white px-4 pt-2 pb-6 space-y-3">
+        <a href="#about" @click="isMobileMenuOpen = false" class="block py-2 text-base font-medium text-gray-700 hover:text-rose-700">About Us</a>
+        <a href="#services" @click="isMobileMenuOpen = false" class="block py-2 text-base font-medium text-gray-700 hover:text-rose-700">Services</a>
+        <a href="#why-us" @click="isMobileMenuOpen = false" class="block py-2 text-base font-medium text-gray-700 hover:text-rose-700">Why Choose Us</a>
+        <a href="#reviews" @click="isMobileMenuOpen = false" class="block py-2 text-base font-medium text-gray-700 hover:text-rose-700">Reviews</a>
+        <a href="#hours" @click="isMobileMenuOpen = false" class="block py-2 text-base font-medium text-gray-700 hover:text-rose-700">Hours</a>
+        <a href="#contact" @click="isMobileMenuOpen = false" class="block py-2 text-base font-medium text-gray-700 hover:text-rose-700">Location</a>
+        <div class="pt-2">
+          <a
+            :href="`tel:${business.phoneRaw}`"
+            class="w-full inline-flex items-center justify-center px-4 py-3 rounded-full text-base font-medium text-white bg-rose-700 hover:bg-rose-800"
+          >
+            Call Salon Now (+92 318 5199560)
+          </a>
+        </div>
+      </div>
     </header>
 
     <main>
       <!-- Hero Section -->
-      <section class="relative pt-12 pb-20 lg:pt-24 lg:pb-32 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div class="grid lg:grid-cols-2 gap-16 items-center">
-            <div class="space-y-8">
-              <div class="inline-flex items-center gap-2 px-3 py-1 bg-rose-50 border border-rose-100 rounded-full text-rose-700 text-sm font-semibold">
-                <UIcon name="i-lucide-star-filled" class="w-4 h-4 text-rose-500" />
-                <span>{{ formatRating(business.review_rating) }} ({{ business.review_count }} Reviews)</span>
+      <section class="relative bg-gradient-to-b from-rose-50/60 via-rose-50/30 to-white pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <!-- Left Text Content -->
+            <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <!-- Rating Pill -->
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100/80 border border-rose-200 text-rose-900 text-xs sm:text-sm font-medium">
+                <div class="flex text-amber-500">
+                  <span v-for="i in 5" :key="i" class="text-sm">★</span>
+                </div>
+                <span class="font-bold text-gray-900">{{ business.rating }}</span>
+                <span class="text-gray-600">({{ business.reviewCount }} verified Google reviews)</span>
               </div>
-              
-              <h1 class="text-5xl lg:text-7xl font-extrabold text-gray-900 tracking-tight leading-tight">
-                Enhance Your <br/>
-                <span class="text-rose-600">Natural Beauty</span>
+
+              <!-- Main Heading -->
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 tracking-tight leading-[1.15]">
+                Your Sanctuary for <span class="text-rose-700 underline decoration-rose-200 underline-offset-8">Glowing Skin</span> & Hair Perfection
               </h1>
-              
-              <p class="text-xl text-gray-600 leading-relaxed max-w-xl">
-                Experience luxury beauty care in the heart of Islamabad. From rejuvenating whitening facials to expert hair coloring, we provide personalized styling at student-friendly prices.
+
+              <!-- Subheading / Description -->
+              <p class="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                Welcome to <strong class="text-gray-900 font-semibold">Mehak Beauty Salon</strong> in Islamabad. We specialize in relaxing whitening facials, hair color mixing, haircuts, and pampering treatments in a cozy, clean environment at student-friendly prices.
               </p>
 
-              <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                <UButton
-                  size="xl"
-                  color="rose"
-                  class="rounded-full px-10 py-4 text-lg font-semibold shadow-lg shadow-rose-200"
-                  :to="`tel:${business.phone}`"
-                >
-                  Book Appointment
-                </UButton>
-                <UButton
-                  size="xl"
-                  variant="outline"
-                  color="gray"
-                  class="rounded-full px-10 py-4 text-lg font-semibold border-2"
-                  @click="scrollTo('#services')"
-                >
-                  View Services
-                </UButton>
+              <!-- Quick Attributes -->
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-6 text-sm text-gray-600 pt-1 font-medium">
+                <span class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-rose-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                  Whitening Facials & Skincare
+                </span>
+                <span class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-rose-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                  Hair Color Experts
+                </span>
+                <span class="flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-rose-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                  </svg>
+                  Student Discounts
+                </span>
               </div>
 
-              <div class="flex items-center gap-6 pt-6">
-                <div class="flex -space-x-3">
-                  <div v-for="i in 4" :key="i" class="w-12 h-12 rounded-full border-4 border-white bg-gray-100 flex items-center justify-center overflow-hidden">
-                    <img :src="`https://i.pravatar.cc/100?u=${i}`" alt="Customer" class="w-full h-full object-cover" />
-                  </div>
-                </div>
-                <p class="text-sm text-gray-500 font-medium">
-                  Trusted by <span class="text-gray-900 font-bold">100+</span> regular clients
-                </p>
+              <!-- Hero CTA Buttons -->
+              <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                <a
+                  :href="`tel:${business.phoneRaw}`"
+                  class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full text-base font-semibold text-white bg-rose-700 hover:bg-rose-800 transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2"
+                >
+                  <svg class="w-5 h-5 mr-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  Call {{ business.phone }}
+                </a>
+                <a
+                  :href="business.mapLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-full text-base font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 transition-colors shadow-sm"
+                >
+                  <svg class="w-5 h-5 mr-2 text-rose-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  Get Directions
+                </a>
               </div>
             </div>
 
-            <div class="relative">
-              <div class="absolute -top-12 -right-12 w-64 h-64 bg-rose-100 rounded-full blur-3xl opacity-50"></div>
-              <div class="absolute -bottom-12 -left-12 w-64 h-64 bg-rose-200 rounded-full blur-3xl opacity-50"></div>
-              
-              <div class="relative rounded-3xl overflow-hidden shadow-2xl border-8 border-white transform lg:rotate-2 hover:rotate-0 transition-transform duration-500">
-                <img 
-                  :src="business.thumbnail" 
-                  :alt="business.title"
-                  class="w-full h-[500px] object-cover"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-                <div class="absolute bottom-6 left-6 right-6 bg-white/90 backdrop-blur p-4 rounded-xl shadow-lg flex items-center justify-between">
-                  <div>
-                    <p class="text-xs uppercase tracking-widest text-gray-500 font-bold">Available Now</p>
-                    <p class="text-lg font-bold text-gray-900">Open 24/7</p>
+            <!-- Right Hero Image / Thumbnail Frame -->
+            <div class="lg:col-span-5 relative">
+              <div class="relative mx-auto max-w-md lg:max-w-none">
+                <!-- Background decorative border ring -->
+                <div class="absolute -inset-4 rounded-3xl bg-gradient-to-r from-rose-200 to-amber-100 opacity-60 blur-xl"></div>
+                
+                <div class="relative rounded-2xl bg-white p-3 shadow-xl border border-rose-100 overflow-hidden">
+                  <img
+                    :src="business.thumbnail"
+                    :alt="`${business.title} exterior and salon showcase`"
+                    class="w-full h-80 sm:h-96 object-cover rounded-xl"
+                  />
+                  <!-- Floating Badge overlay -->
+                  <div class="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md p-4 rounded-xl border border-rose-100 shadow-lg flex items-center justify-between">
+                    <div>
+                      <p class="text-xs text-gray-500 font-medium">Located in</p>
+                      <p class="text-sm font-bold text-gray-900">Hostel City, Chatta Bakhtawar</p>
+                    </div>
+                    <div class="text-right">
+                      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                        Open 24 Hours
+                      </span>
+                    </div>
                   </div>
-                  <UIcon name="i-lucide-clock" class="w-8 h-8 text-rose-600" />
                 </div>
               </div>
             </div>
@@ -280,91 +340,97 @@ const scrollTo = (id: string) => {
         </div>
       </section>
 
-      <!-- Trust Stats -->
-      <section class="bg-gray-50 py-12">
+      <!-- Trust Bar / Key Highlights -->
+      <section class="bg-rose-900 text-white py-8 border-y border-rose-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div class="text-center">
-              <p class="text-4xl font-black text-rose-600">4.8</p>
-              <p class="text-sm font-bold text-gray-500 uppercase tracking-widest mt-1">Rating</p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="p-2">
+              <div class="text-3xl sm:text-4xl font-serif font-bold text-rose-200">4.8 / 5</div>
+              <div class="text-xs sm:text-sm text-rose-100 mt-1">112 Verified Google Reviews</div>
             </div>
-            <div class="text-center">
-              <p class="text-4xl font-black text-rose-600">24/7</p>
-              <p class="text-sm font-bold text-gray-500 uppercase tracking-widest mt-1">Open</p>
+            <div class="p-2">
+              <div class="text-3xl sm:text-4xl font-serif font-bold text-rose-200">24 / 7</div>
+              <div class="text-xs sm:text-sm text-rose-100 mt-1">Open All Day & Night</div>
             </div>
-            <div class="text-center">
-              <p class="text-4xl font-black text-rose-600">110+</p>
-              <p class="text-sm font-bold text-gray-500 uppercase tracking-widest mt-1">Reviews</p>
+            <div class="p-2">
+              <div class="text-3xl sm:text-4xl font-serif font-bold text-rose-200">100%</div>
+              <div class="text-xs sm:text-sm text-rose-100 mt-1">Friendly & Helpful Staff</div>
             </div>
-            <div class="text-center">
-              <p class="text-4xl font-black text-rose-600">Islamabad</p>
-              <p class="text-sm font-bold text-gray-500 uppercase tracking-widest mt-1">Location</p>
+            <div class="p-2">
+              <div class="text-3xl sm:text-4xl font-serif font-bold text-rose-200">Affordable</div>
+              <div class="text-xs sm:text-sm text-rose-100 mt-1">Reasonable Student Rates</div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- About Section -->
-      <section id="about" class="py-24">
+      <section id="about" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid lg:grid-cols-2 gap-20 items-center">
-            <div class="order-2 lg:order-1 relative">
-              <div class="grid grid-cols-2 gap-4">
-                <div class="space-y-4">
-                  <div class="h-64 rounded-2xl overflow-hidden bg-rose-50">
-                    <img :src="business.thumbnail" alt="Salon Interior" class="w-full h-full object-cover opacity-80" />
-                  </div>
-                  <div class="h-48 bg-rose-600 rounded-2xl flex flex-col items-center justify-center text-white p-6 text-center">
-                    <UIcon name="i-lucide-users" class="w-10 h-10 mb-2" />
-                    <p class="font-bold text-lg">Expert Staff</p>
-                    <p class="text-xs text-rose-100">Super talented & cooperative</p>
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Copy -->
+            <div class="space-y-6">
+              <div class="inline-flex items-center gap-2 text-rose-700 text-sm font-semibold tracking-wide uppercase">
+                <span class="w-8 h-px bg-rose-600"></span>
+                About Mehak Beauty Salon
+              </div>
+
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
+                Where Personalized Care Meets Refreshing Beauty
+              </h2>
+
+              <p class="text-gray-600 text-base sm:text-lg leading-relaxed">
+                At <strong class="text-gray-900">Mehak Beauty Salon</strong>, we believe every visitor deserves to feel comfortable, relaxed, and truly valued. Located conveniently near Hostel City in Chatta Bakhtawar, Islamabad, our salon provides a clean, welcoming environment that feels just like home.
+              </p>
+
+              <p class="text-gray-600 text-base leading-relaxed">
+                Whether you are coming in for a deeply relaxing whitening facial, seeking professional guidance on hair coloring, or looking for a modern hair restyle, our sweet and expert team pays dedicated attention to your unique skin type and style needs.
+              </p>
+
+              <!-- Feature bullets -->
+              <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                <div class="flex items-start gap-3 p-3 rounded-lg bg-rose-50/60 border border-rose-100">
+                  <svg class="w-5 h-5 text-rose-700 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Clean & Comfortable</h3>
+                    <p class="text-xs text-gray-600">Hygiene-first sanctuary designed for complete relaxation.</p>
                   </div>
                 </div>
-                <div class="space-y-4 pt-8">
-                  <div class="h-48 bg-gray-100 rounded-2xl p-6 flex flex-col justify-end">
-                    <p class="text-gray-900 font-bold italic">"Feels like home where I can get all the pampering done."</p>
-                    <p class="text-xs text-gray-500 mt-2">— Saiqa Abbasi</p>
-                  </div>
-                  <div class="h-64 rounded-2xl overflow-hidden bg-rose-50">
-                    <img :src="business.thumbnail" alt="Treatment" class="w-full h-full object-cover opacity-80 grayscale" />
+
+                <div class="flex items-start gap-3 p-3 rounded-lg bg-rose-50/60 border border-rose-100">
+                  <svg class="w-5 h-5 text-rose-700 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 text-sm">Personal Consultation</h3>
+                    <p class="text-xs text-gray-600">Expert guidance on skin tone & hair color selection.</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="order-1 lg:order-2 space-y-6">
-              <h2 class="text-sm font-black text-rose-600 uppercase tracking-[0.2em]">Our Story</h2>
-              <h3 class="text-4xl font-bold text-gray-900 leading-tight">A Haven of Beauty & Comfort in Meherban Colony</h3>
-              <p class="text-lg text-gray-600">
-                At {{ business.title }}, we believe that high-quality beauty care should be accessible to everyone. Our salon is more than just a place for treatments; it's a comfortable and clean environment where customers feel right at home.
-              </p>
-              <p class="text-lg text-gray-600">
-                Founded with a passion for personalized care, our super talented staff goes the extra mile to guide you and provide options that best suit your individual style. Whether you're a student looking for reasonable prices or seeking a premium bridal look, we are here to serve you 24/7.
-              </p>
-              <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div class="flex items-start gap-3">
-                  <div class="w-6 h-6 rounded-full bg-rose-100 flex items-center justify-center shrink-0 mt-1">
-                    <UIcon name="i-lucide-check" class="w-4 h-4 text-rose-600" />
+            <!-- Right Showcase Card -->
+            <div class="bg-gradient-to-br from-rose-50 to-amber-50/40 p-8 rounded-3xl border border-rose-100 relative">
+              <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-full bg-rose-700 text-white flex items-center justify-center font-serif text-2xl font-bold">
+                    M
                   </div>
-                  <p class="font-medium text-gray-700">Student-friendly pricing</p>
+                  <div>
+                    <h3 class="font-serif font-bold text-gray-900 text-xl">MEHAK BEAUTY SALON</h3>
+                    <p class="text-xs text-gray-500"> Islamabad, Pakistan</p>
+                  </div>
                 </div>
-                <div class="flex items-start gap-3">
-                  <div class="w-6 h-6 rounded-full bg-rose-100 flex items-center justify-center shrink-0 mt-1">
-                    <UIcon name="i-lucide-check" class="w-4 h-4 text-rose-600" />
-                  </div>
-                  <p class="font-medium text-gray-700">Clean & hygienic environment</p>
-                </div>
-                <div class="flex items-start gap-3">
-                  <div class="w-6 h-6 rounded-full bg-rose-100 flex items-center justify-center shrink-0 mt-1">
-                    <UIcon name="i-lucide-check" class="w-4 h-4 text-rose-600" />
-                  </div>
-                  <p class="font-medium text-gray-700">24/7 Availability</p>
-                </div>
-                <div class="flex items-start gap-3">
-                  <div class="w-6 h-6 rounded-full bg-rose-100 flex items-center justify-center shrink-0 mt-1">
-                    <UIcon name="i-lucide-check" class="w-4 h-4 text-rose-600" />
-                  </div>
-                  <p class="font-medium text-gray-700">Personalized consultations</p>
+
+                <blockquote class="text-gray-700 italic border-l-4 border-rose-400 pl-4 py-1 text-sm sm:text-base">
+                  "Mehak beauty salon always feels like home where I can go and get all the pampering done with personalized touch."
+                </blockquote>
+
+                <div class="pt-4 border-t border-rose-200/60 flex items-center justify-between text-xs text-gray-600">
+                  <span>Verified Guest Feedback</span>
+                  <span class="font-bold text-rose-800">5.0 ★ Rating</span>
                 </div>
               </div>
             </div>
@@ -373,188 +439,257 @@ const scrollTo = (id: string) => {
       </section>
 
       <!-- Services Section -->
-      <section id="services" class="py-24 bg-gray-50">
+      <section id="services" class="py-20 bg-rose-50/40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <h2 class="text-sm font-black text-rose-600 uppercase tracking-[0.2em]">Our Expertise</h2>
-            <h3 class="text-4xl font-bold text-gray-900">Premium Salon Services</h3>
-            <p class="text-lg text-gray-600">We offer a wide range of beauty treatments delivered by our expert and friendly staff.</p>
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-xs sm:text-sm font-semibold text-rose-700 tracking-wider uppercase">Our Offerings & Specialties</h2>
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 mt-2">Services Crafted For Your Radiance</p>
+            <p class="text-gray-600 text-base mt-4">
+              Explore our primary beauty treatments, praised by customers for exceptional results and budget-conscious pricing.
+            </p>
           </div>
 
           <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div 
-              v-for="service in services" 
-              :key="service.title"
-              class="bg-white p-8 rounded-3xl border border-gray-100 hover:border-rose-200 hover:shadow-xl hover:-translate-y-1 transition-all group"
+            <div
+              v-for="service in services"
+              :key="service.id"
+              class="bg-white p-8 rounded-2xl border border-rose-100 shadow-sm hover:shadow-md transition-shadow relative flex flex-col justify-between"
             >
-              <div class="w-14 h-14 bg-rose-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-rose-600 transition-colors">
-                <UIcon :name="service.icon" class="w-7 h-7 text-rose-600 group-hover:text-white" />
+              <div>
+                <div v-if="service.badge" class="absolute top-4 right-4">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800">
+                    {{ service.badge }}
+                  </span>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-6">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                  </svg>
+                </div>
+                <h3 class="font-serif font-bold text-xl text-gray-900 mb-3">{{ service.title }}</h3>
+                <p class="text-gray-600 text-sm leading-relaxed mb-6">{{ service.description }}</p>
               </div>
-              <h4 class="text-xl font-bold text-gray-900 mb-3">{{ service.title }}</h4>
-              <p class="text-gray-500 leading-relaxed">{{ service.description }}</p>
-            </div>
-          </div>
 
-          <div class="mt-16 bg-white p-8 rounded-3xl border border-dashed border-rose-200 text-center">
-            <p class="text-lg text-gray-700 font-medium italic">
-              "Prices are very reasonable even for students. Highly Recommended!"
-            </p>
-            <div class="mt-6 flex justify-center">
-              <UButton
-                variant="link"
-                color="rose"
-                icon="i-lucide-arrow-right"
-                trailing
-                size="lg"
-                @click="scrollTo('#reviews')"
-              >
-                Read more testimonials
-              </UButton>
+              <div>
+                <a
+                  :href="`tel:${business.phoneRaw}`"
+                  class="inline-flex items-center text-sm font-semibold text-rose-700 hover:text-rose-900 group"
+                >
+                  Inquire Now
+                  <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Reviews Section -->
-      <section id="reviews" class="py-24">
+      <!-- Why Choose Us -->
+      <section id="why-us" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-16">
-            <div class="space-y-4">
-              <h2 class="text-sm font-black text-rose-600 uppercase tracking-[0.2em]">Testimonials</h2>
-              <h3 class="text-4xl font-bold text-gray-900">What Our Clients Say</h3>
-            </div>
-            <div class="flex items-center gap-4 bg-gray-50 px-6 py-4 rounded-2xl border border-gray-100">
-              <div class="text-right">
-                <p class="text-2xl font-black text-gray-900">{{ formatRating(business.review_rating) }}</p>
-                <p class="text-xs font-bold text-gray-400 uppercase">Average Rating</p>
-              </div>
-              <div class="w-px h-10 bg-gray-200"></div>
-              <div class="flex gap-1 text-rose-500">
-                <UIcon v-for="i in 5" :key="i" name="i-lucide-star-filled" class="w-5 h-5" />
-              </div>
-            </div>
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-xs sm:text-sm font-semibold text-rose-700 tracking-wider uppercase">The Mehak Distinction</h2>
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 mt-2">Why Clients Love Visiting Us</p>
           </div>
 
-          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div 
-              v-for="review in business.user_reviews" 
-              :key="review.Name"
-              class="bg-white p-8 rounded-3xl border border-gray-100 shadow-sm flex flex-col justify-between"
-            >
-              <div>
-                <div class="flex gap-0.5 text-rose-500 mb-6">
-                  <UIcon v-for="i in review.Rating" :key="i" name="i-lucide-star-filled" class="w-4 h-4" />
-                </div>
-                <p class="text-gray-700 italic leading-relaxed mb-8">"{{ review.Description }}"</p>
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div v-for="(feat, idx) in features" :key="idx" class="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-rose-200 transition-colors">
+              <div class="w-10 h-10 rounded-full bg-rose-700 text-white font-serif font-bold flex items-center justify-center mb-4 text-sm">
+                0{{ idx + 1 }}
               </div>
-              <div class="flex items-center gap-4 pt-6 border-t border-gray-50">
-                <div class="w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center text-rose-600 font-bold">
-                  {{ review.Name.charAt(0) }}
-                </div>
-                <div>
-                  <p class="font-bold text-gray-900">{{ review.Name }}</p>
-                  <p class="text-xs text-gray-400">{{ review.When }}</p>
-                </div>
-              </div>
+              <h3 class="font-semibold text-gray-900 text-lg mb-2">{{ feat.title }}</h3>
+              <p class="text-gray-600 text-sm leading-relaxed">{{ feat.description }}</p>
             </div>
-          </div>
-
-          <div class="mt-16 text-center">
-            <UButton
-              variant="outline"
-              color="gray"
-              size="xl"
-              class="rounded-full px-12 border-2"
-              :to="business.maps_link"
-              target="_blank"
-            >
-              See All {{ business.review_count }} Google Reviews
-            </UButton>
           </div>
         </div>
       </section>
 
-      <!-- Hours & Contact Section -->
-      <section class="py-24 bg-gray-900 text-white overflow-hidden relative">
-        <div class="absolute top-0 right-0 w-1/2 h-full bg-rose-600/10 skew-x-12 translate-x-1/2"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div class="grid lg:grid-cols-2 gap-20">
-            <div class="space-y-12">
+      <!-- Customer Reviews Section -->
+      <section id="reviews" class="py-20 bg-rose-50/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+            <div>
+              <h2 class="text-xs sm:text-sm font-semibold text-rose-700 tracking-wider uppercase">Real Reviews</h2>
+              <p class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 mt-1">What Our Customers Say</p>
+            </div>
+            <div class="mt-4 md:mt-0 flex items-center gap-3">
+              <div class="text-right">
+                <div class="font-bold text-gray-900 text-lg">{{ business.rating }} out of 5 Stars</div>
+                <div class="text-xs text-gray-500">Based on {{ business.reviewCount }} Google reviews</div>
+              </div>
+              <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg">
+                ★
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviews Grid -->
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div
+              v-for="(review, index) in business.reviews"
+              :key="index"
+              class="bg-white p-6 rounded-2xl border border-rose-100 shadow-sm flex flex-col justify-between"
+            >
               <div>
-                <h2 class="text-sm font-black text-rose-400 uppercase tracking-[0.2em] mb-4">Availability</h2>
-                <h3 class="text-4xl font-bold mb-8">We're Open 24/7</h3>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div 
-                    v-for="(hours, day) in business.open_hours" 
-                    :key="day"
-                    class="flex justify-between items-center py-3 border-b border-gray-800"
-                  >
-                    <span class="font-medium text-gray-400">{{ day }}</span>
-                    <span class="font-bold text-rose-400">{{ hours[0] }}</span>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-3">
+                    <img
+                      v-if="review.avatar"
+                      :src="review.avatar"
+                      :alt="review.name"
+                      class="w-10 h-10 rounded-full object-cover bg-rose-100"
+                    />
+                    <div v-else class="w-10 h-10 rounded-full bg-rose-200 text-rose-800 font-bold flex items-center justify-center text-sm">
+                      {{ review.name.charAt(0) }}
+                    </div>
+                    <div>
+                      <h3 class="font-semibold text-gray-900 text-sm">{{ review.name }}</h3>
+                      <span class="text-xs text-gray-400">{{ review.date }}</span>
+                    </div>
+                  </div>
+                  <div class="flex text-amber-400 text-xs">
+                    <span v-for="s in review.rating" :key="s">★</span>
                   </div>
                 </div>
+
+                <p class="text-gray-600 text-sm leading-relaxed italic mb-4">
+                  "{{ review.text }}"
+                </p>
               </div>
 
-              <div class="bg-gray-800/50 p-8 rounded-3xl border border-gray-700">
-                <h4 class="text-xl font-bold mb-6">Need a consultation?</h4>
-                <div class="space-y-6">
-                  <a :href="`tel:${business.phone}`" class="flex items-center gap-4 hover:text-rose-400 transition-colors group">
-                    <div class="w-12 h-12 rounded-xl bg-gray-700 flex items-center justify-center group-hover:bg-rose-600">
-                      <UIcon name="i-lucide-phone" class="w-6 h-6" />
-                    </div>
-                    <div>
-                      <p class="text-xs text-gray-500 font-bold uppercase tracking-widest">Call Us</p>
-                      <p class="text-lg font-bold">{{ business.phone }}</p>
-                    </div>
-                  </a>
-                  <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-gray-700 flex items-center justify-center">
-                      <UIcon name="i-lucide-map-pin" class="w-6 h-6 text-rose-400" />
-                    </div>
-                    <div>
-                      <p class="text-xs text-gray-500 font-bold uppercase tracking-widest">Visit Us</p>
-                      <p class="text-lg font-bold">Meherban Colony, Islamabad</p>
-                    </div>
-                  </div>
+              <div v-if="review.reply" class="pt-3 border-t border-gray-100 bg-rose-50/50 p-3 rounded-lg text-xs text-gray-600">
+                <span class="font-semibold text-rose-800">Response from Owner:</span> {{ review.reply }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Opening Hours & Status Section -->
+      <section id="hours" class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-4xl mx-auto bg-gradient-to-br from-rose-900 to-rose-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-800/80 text-rose-200 text-xs font-semibold mb-4">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  24/7 Availability
+                </div>
+                <h2 class="font-serif text-3xl font-bold text-white mb-4">Always Ready To Welcome You</h2>
+                <p class="text-rose-100 text-sm leading-relaxed mb-6">
+                  Mehak Beauty Salon operates 24 hours a day, 7 days a week. Walk in anytime or call ahead to secure your personalized consultation slot.
+                </p>
+                <a
+                  :href="`tel:${business.phoneRaw}`"
+                  class="inline-flex items-center px-6 py-3 rounded-full bg-white text-rose-900 font-semibold text-sm hover:bg-rose-50 transition-colors shadow-sm"
+                >
+                  Call {{ business.phone }}
+                </a>
+              </div>
+
+              <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 space-y-3">
+                <div
+                  v-for="(slots, day) in business.openHours"
+                  :key="day"
+                  class="flex items-center justify-between text-sm py-1 border-b border-white/10 last:border-0"
+                  :class="{ 'font-bold text-rose-200': day === currentDayName }"
+                >
+                  <span class="flex items-center gap-2">
+                    {{ day }}
+                    <span v-if="day === currentDayName" class="text-[10px] bg-rose-700 px-2 py-0.5 rounded text-white font-normal">Today</span>
+                  </span>
+                  <span>{{ slots[0] }}</span>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div id="location" class="space-y-8">
-              <h2 class="text-sm font-black text-rose-400 uppercase tracking-[0.2em]">Our Location</h2>
-              <h3 class="text-4xl font-bold">Find Us in Islamabad</h3>
-              <p class="text-gray-400 text-lg leading-relaxed">
-                Located conveniently in Hostel City, Lane 10 Street 3, Meherban Colony Chatta Bakhtawar. 
-                We are easily accessible for students and residents in the Islamabad area.
-              </p>
-              
-              <div class="aspect-video w-full rounded-3xl overflow-hidden grayscale contrast-125 opacity-80 border border-gray-800 relative group">
-                <img 
-                  :src="business.thumbnail" 
-                  alt="Location Preview" 
-                  class="w-full h-full object-cover"
-                />
-                <div class="absolute inset-0 bg-gray-900/40 flex items-center justify-center">
-                  <UButton
-                    size="xl"
-                    color="white"
-                    variant="solid"
-                    class="rounded-full px-8 py-3 text-gray-900 font-bold shadow-2xl"
-                    :to="business.maps_link"
-                    target="_blank"
-                    icon="i-lucide-external-link"
-                  >
-                    Open Google Maps
-                  </UButton>
+      <!-- Location & Directions -->
+      <section id="contact" class="py-20 bg-rose-50/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <h2 class="text-xs sm:text-sm font-semibold text-rose-700 tracking-wider uppercase">Visit Salon</h2>
+                <p class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 mt-1">Our Location</p>
+              </div>
+
+              <div class="space-y-4">
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center flex-shrink-0 mt-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 text-base">Full Address</h3>
+                    <p class="text-gray-600 text-sm mt-1 leading-relaxed">{{ business.address }}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center flex-shrink-0 mt-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="font-semibold text-gray-900 text-base">Phone Number</h3>
+                    <p class="text-gray-600 text-sm mt-1">
+                      <a :href="`tel:${business.phoneRaw}`" class="text-rose-700 hover:underline font-medium">
+                        {{ business.phone }}
+                      </a>
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <p class="text-gray-500 italic flex items-center gap-2">
-                <UIcon name="i-lucide-info" class="w-5 h-5 text-rose-400" />
-                {{ business.address }}
-              </p>
+              <div class="pt-2">
+                <a
+                  :href="business.mapLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center px-6 py-3.5 rounded-full bg-rose-700 hover:bg-rose-800 text-white font-semibold text-sm transition-colors shadow-sm"
+                >
+                  Open in Google Maps
+                  <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Map View Placeholder / Directions card -->
+            <div class="lg:col-span-7">
+              <div class="bg-white p-4 rounded-3xl border border-rose-100 shadow-md overflow-hidden">
+                <div class="relative bg-gray-100 rounded-2xl h-80 sm:h-96 flex flex-col items-center justify-center text-center p-6 border border-gray-200">
+                  <!-- Decorative Map Icon -->
+                  <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mb-4 shadow-sm">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                    </svg>
+                  </div>
+
+                  <h3 class="font-serif font-bold text-gray-900 text-xl mb-2">{{ business.title }}</h3>
+                  <p class="text-sm text-gray-600 max-w-md mb-6 leading-relaxed">
+                    Hostel city, Lane 10 Street 3, Meherban Colony Chatta Bakhtawar, Islamabad
+                  </p>
+
+                  <a
+                    :href="business.mapLink"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-6 py-3 rounded-full bg-rose-700 text-white font-medium text-sm hover:bg-rose-800 transition-colors shadow"
+                  >
+                    Get Navigation Directions
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -562,94 +697,55 @@ const scrollTo = (id: string) => {
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-gray-100 pt-20 pb-10">
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          <div class="space-y-6">
-            <div class="flex items-center gap-2">
-              <div class="w-8 h-8 bg-rose-600 rounded-full flex items-center justify-center text-white font-serif text-sm">M</div>
-              <span class="text-xl font-bold tracking-tight">{{ business.title }}</span>
+        <div class="grid md:grid-cols-4 gap-8 mb-12">
+          <!-- Col 1: Brand -->
+          <div class="space-y-4 md:col-span-2">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-rose-700 text-white flex items-center justify-center font-serif font-bold text-base">
+                M
+              </div>
+              <span class="font-serif font-bold text-xl text-white tracking-tight">MEHAK BEAUTY SALON</span>
             </div>
-            <p class="text-gray-500 leading-relaxed">
-              Your professional beauty salon in Islamabad. Open 24/7 for all your beauty and styling needs at affordable prices.
+            <p class="text-sm text-gray-400 max-w-sm leading-relaxed">
+              Premier beauty & skincare sanctuary in Islamabad. Professional whitening facials, hair coloring, haircuts, and pampering care at student-friendly prices.
             </p>
-            <div class="flex gap-4">
-              <UButton variant="ghost" color="gray" icon="i-lucide-facebook" class="rounded-full" />
-              <UButton variant="ghost" color="gray" icon="i-lucide-instagram" class="rounded-full" />
-            </div>
           </div>
 
+          <!-- Col 2: Navigation -->
           <div>
-            <h4 class="font-bold text-gray-900 mb-6">Quick Links</h4>
-            <ul class="space-y-4">
-              <li v-for="link in navLinks" :key="link.name">
-                <a :href="link.href" @click.prevent="scrollTo(link.href)" class="text-gray-500 hover:text-rose-600 transition-colors">
-                  {{ link.name }}
+            <h4 class="text-white font-semibold text-sm mb-4">Quick Links</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#about" class="hover:text-white transition-colors">About Salon</a></li>
+              <li><a href="#services" class="hover:text-white transition-colors">Beauty Services</a></li>
+              <li><a href="#reviews" class="hover:text-white transition-colors">Customer Reviews</a></li>
+              <li><a href="#hours" class="hover:text-white transition-colors">Opening Hours</a></li>
+              <li><a href="#contact" class="hover:text-white transition-colors">Get Directions</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Contact Summary -->
+          <div>
+            <h4 class="text-white font-semibold text-sm mb-4">Contact Info</h4>
+            <ul class="space-y-2 text-sm">
+              <li>
+                <a :href="`tel:${business.phoneRaw}`" class="hover:text-rose-400 transition-colors">
+                  {{ business.phone }}
                 </a>
               </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="font-bold text-gray-900 mb-6">Our Services</h4>
-            <ul class="space-y-4">
-              <li v-for="service in services" :key="service.title" class="text-gray-500">
-                {{ service.title }}
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="font-bold text-gray-900 mb-6">Contact Info</h4>
-            <ul class="space-y-4 text-gray-500">
-              <li class="flex items-start gap-3">
-                <UIcon name="i-lucide-map-pin" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
-                <span>{{ business.address }}</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <UIcon name="i-lucide-phone" class="w-5 h-5 text-rose-500 shrink-0" />
-                <span>{{ business.phone }}</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <UIcon name="i-lucide-clock" class="w-5 h-5 text-rose-500 shrink-0" />
-                <span>Open 24/7</span>
-              </li>
+              <li>Hostel city, Lane 10 Street 3</li>
+              <li>Chatta Bakhtawar, Islamabad</li>
+              <li class="text-rose-400 font-medium">Open 24/7</li>
             </ul>
           </div>
         </div>
 
-        <div class="pt-8 border-t border-gray-50 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+        <div class="pt-8 border-t border-gray-800 text-xs text-gray-500 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p>© {{ new Date().getFullYear() }} {{ business.title }}. All rights reserved.</p>
-          <div class="flex gap-8">
-            <a href="#" class="hover:text-gray-900 transition-colors">Privacy Policy</a>
-            <a href="#" class="hover:text-gray-900 transition-colors">Terms of Service</a>
-          </div>
+          <p>Islamabad, Pakistan</p>
         </div>
       </div>
     </footer>
   </div>
 </template>
-
-<style>
-@import "tailwindcss";
-@import "@nuxt/ui";
-
-@theme {
-  --color-rose-50: #fff1f2;
-  --color-rose-100: #ffe4e6;
-  --color-rose-200: #fecdd3;
-  --color-rose-400: #fb7185;
-  --color-rose-500: #f43f5e;
-  --color-rose-600: #e11d48;
-  --color-rose-700: #be123c;
-  --color-rose-900: #881337;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-.font-serif {
-  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-}
-</style>
